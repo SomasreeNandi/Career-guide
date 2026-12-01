@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerGuide | Discover Your Ideal Career Path</title>
+  <meta name="description" content="CareerGuide helps students and young professionals explore careers, take a quick quiz, follow a roadmap and book free counseling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark"><span class="ico" data-icon="compass"></span></span>
+        <span>Career<span class="logo-accent">Guide</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#careers">Explore Careers</a>
+        <a href="#quiz">Skill Assessment</a>
+        <a href="#roadmap">Roadmaps</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact</a>
+        <a href="#quiz" class="btn btn-primary btn-small nav-cta-mobile">Take Career Quiz</a>
+      </nav>
+      <a href="#quiz" class="btn btn-primary btn-small nav-cta">Take Career Quiz</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <span class="pill pill-light"><span class="dot"></span> Your future, guided with clarity</span>
+        <h1>Discover Your Ideal Career Path<br />with <span class="gradient-text">Confidence</span></h1>
+        <p class="hero-sub">
+          Get personalized roadmaps, expert-backed career discovery, and a clear
+          step-by-step plan to turn your strengths into a fulfilling profession.
+        </p>
+        <div class="hero-actions">
+          <a href="#quiz" class="btn btn-primary">Take Free Assessment <span class="ico" data-icon="arrow"></span></a>
+          <a href="#careers" class="btn btn-outline"><span class="ico" data-icon="compass"></span> Browse All Paths</a>
+        </div>
+        <div class="stats">
+          <div><strong data-count="50" data-suffix="+">50+</strong><span>Career Paths</span></div>
+          <div><strong data-count="10" data-suffix="k+">10k+</strong><span>Students Guided</span></div>
+          <div><strong data-count="94" data-suffix="%">94%</strong><span>Found Clarity</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE CAREERS ===== -->
+    <section class="section" id="careers">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Explore Careers</span>
+          <h2>Find the Field That Fits You</h2>
+          <p>Browse top career fields with real salary ranges, in-demand skills, and growth outlook.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Career filters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="software">Software &amp; IT</button>
+          <button class="chip" data-filter="healthcare">Healthcare</button>
+          <button class="chip" data-filter="creative">Creative Arts</button>
+          <button class="chip" data-filter="business">Business &amp; Finance</button>
+          <button class="chip" data-filter="engineering">Engineering</button>
+          <button class="chip" data-filter="marketing">Marketing</button>
+        </div>
+        <div class="career-grid" id="careerGrid"><!-- cards are created by script.js --></div>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="section-head light">
+          <span class="pill pill-dark"><span class="ico" data-icon="zap"></span> Instant Career Match</span>
+          <h2>Try the Career Quiz</h2>
+          <p>Answer 3 quick questions and get an instant career recommendation.</p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <!-- Questions -->
+          <div id="quizQuestion">
+            <div class="quiz-progress-label">
+              <span id="quizCount">Question 1 of 3</span>
+              <span id="quizPercent">0%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <h3 id="quizText"></h3>
+            <div class="options" id="quizOptions"></div>
+          </div>
+
+          <!-- Result -->
+          <div id="quizResult" hidden>
+            <div class="quiz-progress-label"><span>Complete</span><span>100%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:100%"></div></div>
+            <div class="result-body">
+              <div class="result-icon"><span class="ico" id="resultIcon"></span></div>
+              <span class="result-label">Your recommended path</span>
+              <h3 id="resultTitle"></h3>
+              <p id="resultText"></p>
+              <div class="result-actions">
+                <a href="#roadmap" class="btn btn-primary btn-small">See Your Roadmap <span class="ico" data-icon="arrow"></span></a>
+                <button class="btn btn-ghost btn-small" id="retakeQuiz"><span class="ico" data-icon="refresh"></span> Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ROADMAP ===== -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Your Journey</span>
+          <h2>From Classroom to Career in 4 Steps</h2>
+          <p>A clear, proven path that takes you from curiosity to your first role.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon blue"><span class="ico" data-icon="search"></span><em>1</em></div>
+            <h4>Discover &amp; Assess</h4>
+            <p>Take the quiz, explore fields and understand your strengths and interests.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon indigo"><span class="ico" data-icon="book"></span><em>2</em></div>
+            <h4>Learn &amp; Build Skills</h4>
+            <p>Follow guides, courses and tutorials that match your chosen field.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon violet"><span class="ico" data-icon="briefcase"></span><em>3</em></div>
+            <h4>Gain Real Experience</h4>
+            <p>Work on projects, internships and volunteering to build a portfolio.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon green"><span class="ico" data-icon="flag"></span><em>4</em></div>
+            <h4>Land Your Dream Job</h4>
+            <p>Polish your resume, practice interviews and apply with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESOURCES ===== -->
+    <section class="section alt" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Resources</span>
+          <h2>Everything You Need to Succeed</h2>
+          <p>Free tools, guides, and connections to support you at every stage.</p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <div class="res-icon"><span class="ico" data-icon="book"></span></div>
+            <h4>Career Guides</h4>
+            <p>In-depth field guides covering roles, salaries, and day-to-day work.</p>
+            <a href="#resources" class="learn">Learn more <span class="ico" data-icon="arrow"></span></a>
+          </article>
+          <article class="resource-card">
+            <div class="res-icon"><span class="ico" data-icon="video"></span></div>
+            <h4>Video Tutorials</h4>
+            <p>Expert interviews and skill-building walkthroughs you can watch anytime.</p>
+            <a href="#resources" class="learn">Learn more <span class="ico" data-icon="arrow"></span></a>
+          </article>
+          <article class="resource-card">
+            <div class="res-icon"><span class="ico" data-icon="file"></span></div>
+            <h4>Resume Templates</h4>
+            <p>ATS-friendly templates designed to help you pass the first screen.</p>
+            <a href="#resources" class="learn">Learn more <span class="ico" data-icon="arrow"></span></a>
+          </article>
+          <article class="resource-card">
+            <div class="res-icon"><span class="ico" data-icon="users"></span></div>
+            <h4>Mentor Network</h4>
+            <p>Connect with professionals already working in your target field.</p>
+            <a href="#resources" class="learn">Learn more <span class="ico" data-icon="arrow"></span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COUNSELING / CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">1-on-1 Counseling</span>
+          <h2>Get Personalized Career Guidance</h2>
+          <p>Book a free session with a career advisor. We'll review your goals, answer your questions, and help you build a concrete plan forward.</p>
+          <ul class="checks">
+            <li><span class="ico" data-icon="check"></span> Free 30-minute consultation with an expert</li>
+            <li><span class="ico" data-icon="check"></span> Personalized roadmap tailored to your goals</li>
+            <li><span class="ico" data-icon="check"></span> No pressure — just clarity and direction</li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="counselForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+            <small class="error" data-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="level">Current Education Level</label>
+            <select id="level" name="level" required>
+              <option value="">Select your level</option>
+              <option>High School</option>
+              <option>Undergraduate</option>
+              <option>Postgraduate</option>
+              <option>Working Professional</option>
+            </select>
+            <small class="error" data-for="level"></small>
+          </div>
+          <div class="field">
+            <label for="field">Target Field</label>
+            <select id="field" name="field" required>
+              <option value="">Select a field</option>
+              <option>Software &amp; IT</option>
+              <option>Healthcare</option>
+              <option>Creative Arts</option>
+              <option>Business &amp; Finance</option>
+              <option>Engineering</option>
+              <option>Marketing</option>
+            </select>
+            <small class="error" data-for="field"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            <small class="error" data-for="email"></small>
+          </div>
+          <div class="field">
+            <label for="message">Questions or Message (optional)</label>
+            <textarea id="message" name="message" rows="3" placeholder="Tell us what you'd like to discuss..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><span class="ico" data-icon="send"></span> Request Counseling</button>
+          <p class="form-success" id="formSuccess" hidden>Thank you! Your counseling request has been received. We'll get back to you soon.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo logo-light">
+          <span class="logo-mark"><span class="ico" data-icon="compass"></span></span>
+          <span>Career<span class="logo-accent">Guide</span></span>
+        </a>
+        <p class="footer-about">Helping students and young professionals discover careers, build skills and plan their path with clarity.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <a href="#careers">Explore Careers</a>
+        <a href="#quiz">Skill Assessment</a>
+        <a href="#roadmap">Roadmaps</a>
+        <a href="#resources">Resources</a>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Free Counseling</a>
+        <a href="#resources">Mentor Network</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="#home">Privacy Policy</a>
+        <a href="#home">Terms of Service</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> CareerGuide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
